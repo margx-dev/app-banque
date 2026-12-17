@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest'
 import { basculerPointage, comparerAuMoisPrecedent, depensesParCategorie, partRestante, resteADepenser, solde, soldePointe, operationsAPointer } from './calculs'
 import { placerBarres } from './barres'
 import { suivreProjet } from './projets'
+import { actualiserCategories } from './categories'
 import { genererMensuelles } from './mensuel'
 import { lireMontant, formaterMontant } from './montant'
 import { exporter, importer } from './sauvegarde'
@@ -214,5 +215,21 @@ describe('projets', () => {
   test('une sauvegarde d’avant les projets reste lisible', () => {
     const { projets, ...ancienne } = etat([op({})])
     expect(importer(JSON.stringify(ancienne)).projets).toEqual(projets)
+  })
+})
+
+describe('catégories proposées', () => {
+  const liste = ['Compte joint', 'Essence', 'Courses', 'Vêtements', 'Restaurants']
+  const anciennes = ['Courses', 'Logement', 'Transport', 'Loisirs', 'Restaurant', 'Santé', 'Compte joint', 'Divers']
+
+  test('sont celles demandées, dans l’ordre', () => {
+    expect(etat().categories).toEqual(liste)
+  })
+  test('remplacent l’ancienne liste restée telle quelle', () => {
+    expect(actualiserCategories({ ...etat(), categories: anciennes }).categories).toEqual(liste)
+  })
+  test('ne touchent pas à une liste personnalisée', () => {
+    const e = { ...etat(), categories: [...anciennes, 'Animaux'] }
+    expect(actualiserCategories(e)).toBe(e)
   })
 })

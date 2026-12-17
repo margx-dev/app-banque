@@ -1,3 +1,5 @@
+import { CATEGORIES } from './categories'
+
 export type CompteId = 'courant' | 'epargne'
 export type TypeOperation = 'depense' | 'revenu' | 'virement'
 
@@ -73,7 +75,7 @@ export function etatInitial(aujourdhui: string): Etat {
     operations: [],
     modeles: [],
     projets: [],
-    categories: ['Courses', 'Logement', 'Transport', 'Loisirs', 'Restaurant', 'Santé', 'Compte joint', 'Divers'],
+    categories: [...CATEGORIES],
     soldesBanque: {},
     configure: false,
   }

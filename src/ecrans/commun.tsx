@@ -18,6 +18,9 @@ const ICONES: Record<string, [string, string]> = {
   'Santé': ['💊', '#ffb8d2'],
   'Compte joint': ['🤝', '#c5e88f'],
   Divers: ['🧾', '#d8d8e6'],
+  Essence: ['⛽', '#a8e8da'],
+  'Vêtements': ['👕', '#ffb8d2'],
+  Restaurants: ['🍽️', '#fcc9ab'],
 }
 
 export function Pastille({ o }: { o: Operation }) {

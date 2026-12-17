@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { actualiserCategories } from './domaine/categories'
 import { aujourdhui, moisDe } from './domaine/dates'
 import { genererMensuelles } from './domaine/mensuel'
 import { etatInitial, type Etat, type Operation } from './domaine/types'
@@ -27,7 +28,7 @@ export function App() {
     charger().then(
       (lu) => {
         charge.current = true
-        setEtat({ ...etatInitial(aujourdhui()), ...lu })
+        setEtat(actualiserCategories({ ...etatInitial(aujourdhui()), ...lu }))
         navigator.storage?.persist?.()
       },
       // Ne surtout pas repartir d'un état vide : il écraserait les données.

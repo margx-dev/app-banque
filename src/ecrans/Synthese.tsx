@@ -9,6 +9,7 @@ import { Ligne } from './commun'
 /** La couleur suit la catégorie, pas son rang. L'ordre des parts est celui de la palette validée. */
 const COULEURS: Record<string, number> = {
   Logement: 1, Restaurant: 2, Transport: 3, Courses: 4, 'Santé': 5, 'Compte joint': 6, Loisirs: 7,
+  Essence: 3, 'Vêtements': 5, Restaurants: 2,
 }
 const AUTRE = 9
 

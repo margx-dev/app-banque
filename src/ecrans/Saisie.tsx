@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { Modifier } from '../App'
+import { categorieParDefaut } from '../domaine/categories'
 import { formaterMontant, lireMontant, texteMontant } from '../domaine/montant'
 import type { CompteId, Etat, Operation, TypeOperation } from '../domaine/types'
 import { Choix, choixComptes } from './commun'
@@ -18,7 +19,7 @@ export function Saisie({ etat, jour, modifier, operation, fermer }: Props) {
   const [type, setType] = useState<TypeOperation>(operation?.type ?? 'depense')
   const [texte, setTexte] = useState(operation ? texteMontant(operation.montant) : '')
   const [compte, setCompte] = useState<CompteId>(operation?.compte ?? 'courant')
-  const [categorie, setCategorie] = useState(operation?.categorie ?? (etat.categories.includes('Divers') ? 'Divers' : etat.categories[0]))
+  const [categorie, setCategorie] = useState(operation?.categorie ?? categorieParDefaut(etat.categories))
   const [libelle, setLibelle] = useState(operation?.libelle ?? '')
   const [date, setDate] = useState(operation?.date ?? jour)
   const [projetId, setProjetId] = useState(operation?.projetId ?? '')

@@ -1,6 +1,7 @@
 import { useState, type ChangeEvent } from 'react'
 import type { Modifier } from '../App'
 import { dateDansMois, jourCourt, moisDe } from '../domaine/dates'
+import { categorieParDefaut } from '../domaine/categories'
 import { formaterMontant, lireMontant, texteMontant } from '../domaine/montant'
 import { exporter, importer } from '../domaine/sauvegarde'
 import type { CompteId, Etat, Modele, TypeOperation } from '../domaine/types'
@@ -56,7 +57,7 @@ function Formulaire({ etat, jour, modifier, modele, fermer }: Props & { modele: 
   const [libelle, setLibelle] = useState(modele?.libelle ?? '')
   const [texte, setTexte] = useState(modele ? texteMontant(modele.montant) : '')
   const [quantieme, setQuantieme] = useState(String(modele?.jour ?? 1))
-  const [categorie, setCategorie] = useState(modele?.categorie ?? (etat.categories.includes('Divers') ? 'Divers' : etat.categories[0]))
+  const [categorie, setCategorie] = useState(modele?.categorie ?? categorieParDefaut(etat.categories))
   const [projetId, setProjetId] = useState(modele?.projetId ?? '')
   const montant = lireMontant(texte)
   const pourProjet = type === 'depense' || (type === 'virement' && compte === 'courant')
