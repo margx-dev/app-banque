@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mes comptes : trois styles</title>
+<style>
+  body { margin: 0; padding: 24px; background: #dcdce0; color: #222; font-family: system-ui, sans-serif; text-align: center; }
+  .rangee { display: flex; flex-wrap: wrap; gap: 32px; justify-content: center; }
+  .tel { width: 340px; height: 700px; border-radius: 40px; overflow: hidden; text-align: left;
+    box-shadow: 0 12px 40px #0003; display: flex; flex-direction: column; }
+  .ecran { flex: 1; padding: 22px 18px; overflow: hidden; }
+  .l { display: flex; align-items: center; gap: 12px; padding: 10px 0; }
+  .l b { margin-left: auto; font-weight: 600; white-space: nowrap; }
+  .l small { display: block; opacity: .6; }
+  .barre { display: flex; justify-content: space-around; align-items: center; padding: 10px 0 18px; font-size: 13px; }
+  .plus { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; font-size: 32px; }
+  h3 { margin: 22px 0 6px; font-size: 16px; }
+
+  /* A : doux */
+  .a { background: #fbf6ef; color: #3d342c; font-family: "Segoe UI", -apple-system, sans-serif; }
+  .a .bulle { background: #fff; border-radius: 26px; padding: 18px; box-shadow: 0 6px 18px #8a6a4a18; margin-top: 14px; }
+  .a .gros { font-size: 44px; font-weight: 700; color: #2f7d63; }
+  .a .pastille { width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; font-size: 20px; }
+  .a .plus { background: #e8735a; color: #fff; }
+  .a .barre { background: #fff; }
+
+  /* B : carnet */
+  .b { background: #f7f3e8; color: #1f2a44; font-family: Georgia, "Times New Roman", serif; }
+  .b .titre { border-bottom: 3px double #1f2a44; padding-bottom: 8px; font-size: 22px; text-transform: capitalize; }
+  .b .gros { font-size: 46px; text-align: center; margin: 4px 0 14px; }
+  .b .l { border-bottom: 1px solid #b9c4d6; padding: 9px 0; }
+  .b .l b { font-weight: 400; font-variant-numeric: tabular-nums; }
+  .b .date { width: 30px; color: #b0413e; font-style: italic; }
+  .b .plus { background: #1f2a44; color: #f7f3e8; }
+  .b .barre { border-top: 3px double #1f2a44; }
+
+  /* C : couleur */
+  .c { background: #fff; color: #1c1b29; font-family: "Segoe UI", -apple-system, sans-serif; }
+  .c .ecran { padding: 0; }
+  .c .tete { background: linear-gradient(150deg, #5b3fd6, #c2458f); color: #fff; padding: 28px 22px; border-radius: 0 0 34px 34px; }
+  .c .gros { font-size: 46px; font-weight: 800; }
+  .c .jauge { height: 12px; border-radius: 6px; background: #ffffff40; margin: 12px 0 6px; }
+  .c .jauge i { display: block; width: 61%; height: 100%; border-radius: 6px; background: #fff; }
+  .c .corps { padding: 4px 20px; }
+  .c .duo { display: flex; gap: 10px; margin-top: 14px; }
+  .c .duo div { flex: 1; border-radius: 18px; padding: 12px; font-weight: 700; font-size: 18px; }
+  .c .duo small { display: block; font-weight: 400; font-size: 13px; }
+  .c .pastille { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 19px; }
+  .c .plus { background: #5b3fd6; color: #fff; }
+</style>
+</head>
+<body>
+<h1>Lequel vous plaît le plus ?</h1>
+<div class="rangee">
+
+<div>
+  <h2>A. Doux</h2>
+  <div class="tel a">
+    <div class="ecran">
+      <div style="font-size:20px">Bonjour 👋</div>
+      <div class="bulle">
+        Il vous reste pour décembre
+        <div class="gros">1 334,50 €</div>
+        <div style="opacity:.65">sur 2 200 € de revenus</div>
+      </div>
+      <div class="bulle">
+        <div class="l">Courant <b>1 034,50 €</b></div>
+        <div class="l">Épargne <b>3 100,00 €</b></div>
+      </div>
+      <h3>Dernières opérations</h3>
+      <div class="l"><span class="pastille" style="background:#e3f0e6">🛒</span><span>Courses<small>aujourd'hui</small></span><b>-65,50 €</b></div>
+      <div class="l"><span class="pastille" style="background:#fdeccd">🐷</span><span>Vers épargne<small>aujourd'hui</small></span><b>-100,00 €</b></div>
+      <div class="l"><span class="pastille" style="background:#e4ebfa">💼</span><span>Salaire<small>1er décembre</small></span><b style="color:#2f7d63">+2 200,00 €</b></div>
+    </div>
+    <div class="barre"><span>Accueil</span><span class="plus">+</span><span>Pointage</span><span>Réglages</span></div>
+  </div>
+</div>
+
+<div>
+  <h2>B. Carnet de comptes</h2>
+  <div class="tel b">
+    <div class="ecran">
+      <div class="titre">décembre 2026</div>
+      <p style="text-align:center;margin:18px 0 0;font-style:italic">Reste à dépenser</p>
+      <div class="gros">1 334,50 €</div>
+      <div class="l">Revenus <b>2 200,00</b></div>
+      <div class="l">Charges fixes <b>- 700,00</b></div>
+      <div class="l">Dépenses <b>- 65,50</b></div>
+      <div class="l">Vers épargne <b>- 100,00</b></div>
+      <h3 style="font-style:italic">Opérations</h3>
+      <div class="l"><span class="date">17</span>Courses <b>- 65,50</b></div>
+      <div class="l"><span class="date">17</span>Vers épargne <b>- 100,00</b></div>
+      <div class="l"><span class="date">1</span>Salaire <b>+ 2 200,00</b></div>
+      <div class="l"><span class="date">1</span>Loyer <b>- 700,00</b></div>
+    </div>
+    <div class="barre"><span>Accueil</span><span class="plus">+</span><span>Pointage</span><span>Réglages</span></div>
+  </div>
+</div>
+
+<div>
+  <h2>C. Coloré</h2>
+  <div class="tel c">
+    <div class="ecran">
+      <div class="tete">
+        Il me reste en décembre
+        <div class="gros">1 334,50 €</div>
+        <div class="jauge"><i></i></div>
+        <small>61 % de vos revenus encore disponibles</small>
+      </div>
+      <div class="corps">
+        <div class="duo">
+          <div style="background:#eeebfd"><small>Courant</small>1 034,50 €</div>
+          <div style="background:#fdebf4"><small>Épargne</small>3 100,00 €</div>
+        </div>
+        <h3>Ce mois-ci</h3>
+        <div class="l"><span class="pastille" style="background:#ffd66b">🛒</span>Courses <b>-65,50 €</b></div>
+        <div class="l"><span class="pastille" style="background:#9fe0c4">🐷</span>Vers épargne <b>-100,00 €</b></div>
+        <div class="l"><span class="pastille" style="background:#a9c8ff">💼</span>Salaire <b style="color:#178a5b">+2 200,00 €</b></div>
+        <div class="l"><span class="pastille" style="background:#ffb4a2">🏠</span>Loyer <b>-700,00 €</b></div>
+      </div>
+    </div>
+    <div class="barre"><span>Accueil</span><span class="plus">+</span><span>Pointage</span><span>Réglages</span></div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>
