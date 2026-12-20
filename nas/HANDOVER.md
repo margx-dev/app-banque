@@ -21,7 +21,7 @@ Ni Margaux ni toi n'avez accès à Docker : ce qui en dépend passe par l'admini
 - `secrets.env` : n'affiche ni ne recopie aucune valeur, nulle part. Le mot de passe de la base se lit dans la variable d'environnement `PGPASSWORD`. Ne l'écris dans aucun fichier du dépôt, ni dans une chaîne de connexion enregistrée.
 - Jamais d'ouverture à internet : pas de `tailscale funnel`, pas de redirection de port sur la box.
 - Ne touche pas à `donnees/`.
-- Tout essai se fait dans la base `essai`, jamais dans `comptes` (voir « À savoir »).
+- Tout essai de développement se fait dans la base locale `comptes_dev` (voir « Base de développement locale »), jamais dans `comptes` du NAS. Pour lire un dump contenant de vrais comptes, utilise la base `essai` du NAS, pas la base locale.
 - Le code se change dans git, puis se copie sur le NAS : jamais d'édition directe sur le NAS.
 
 ## Se connecter à la base
@@ -51,11 +51,30 @@ postgresql://comptes@nas-manu.tail328a43.ts.net:5433/comptes
 
 La table `sauvegardes` est créée par l'application à son démarrage : `jour`, `recu_le`, `appareil`, `etat` (JSON). Une ligne par jour.
 
+## Base de développement locale
+
+Le PC de Margaux fait tourner un PostgreSQL 17 local pour développer sans risque : c'est la base de test. La base du NAS est la production.
+
+| | Local (dev) | NAS (prod) |
+| --- | --- | --- |
+| Adresse | `localhost`, port 5432 | `nas-manu.tail328a43.ts.net`, port 5433 |
+| Base | `comptes_dev` | `comptes` |
+| Utilisateur | `comptes`, sans mot de passe | `comptes`, mot de passe dans `PGPASSWORD` |
+
+```powershell
+psql -h localhost -p 5432 -U comptes -d comptes_dev
+```
+
+- Le serveur local n'écoute que sur `127.0.0.1` et `::1` et accepte les connexions locales sans mot de passe (`trust`). Il ne doit contenir **aucun vrai compte** : données de test seulement.
+- `PGPASSWORD` (celui du NAS) est ignoré par la base locale.
+- **Avant tout `insert`, `update`, `delete` ou `drop`, vérifie la base : sans `-h`, psql vise le local ; la production demande toujours `-h nas-manu.tail328a43.ts.net -p 5433`.**
+- Service Windows : `postgresql-x64-17`, démarrage automatique.
+
 ## À savoir avant de modifier quoi que ce soit
 
 - `comptes` est superutilisateur : il peut tout lire, tout changer et supprimer la base entière. Rien ne protège d'une erreur.
 - Le téléphone utilise cette même base `comptes`. Supprimer la table, renommer une colonne ou faire un `delete` efface ou casse les vraies données de l'application.
-- Pour comprendre, un `select` sur `comptes` est sans risque. Pour essayer, crée la base `essai` (commande dans « Lire une sauvegarde ») et travaille dedans.
+- Pour comprendre, un `select` sur `comptes` est sans risque. Pour essayer du code, travaille dans la base locale `comptes_dev`. Pour regarder le contenu d'un dump, crée la base `essai` sur le NAS (commande dans « Lire une sauvegarde »).
 - La connexion passe par Tailscale, chiffrée entre le PC et le NAS. PostgreSQL n'est joignable ni depuis le réseau local du NAS, ni depuis internet.
 
 ## Sauvegardes
@@ -92,10 +111,10 @@ Le dump contient des commandes `\restrict` que seul psql comprend : ne l'exécut
 
 ## Faire évoluer le serveur
 
-1. Change le code dans git. Pour l'essayer sans toucher aux vraies données, lance-le sur la base `essai` (Node 22 ou plus ; le NAS utilise Node 24), depuis `serveur/` :
+1. Change le code dans git. Pour l'essayer sans toucher aux vraies données, lance-le sur la base locale `comptes_dev` (Node 22 ou plus ; le NAS utilise Node 24), depuis `serveur/` :
    ```powershell
    npm install
-   $env:PGHOST = "nas-manu.tail328a43.ts.net"; $env:PGPORT = "5433"; $env:PGUSER = "comptes"; $env:PGDATABASE = "essai"
+   $env:PGHOST = "localhost"; $env:PGPORT = "5432"; $env:PGUSER = "comptes"; $env:PGDATABASE = "comptes_dev"
    $env:MOT_DE_PASSE = "mot-de-passe-d-essai"
    node demarrer.mjs
    ```
@@ -135,7 +154,7 @@ docker compose -p app-banque start appli
 | `password authentication failed` | `PGPASSWORD` vide ou faux, ou ton application lancée avant de l'avoir définie : relance-la. Changer `secrets.env` ne change pas le mot de passe déjà enregistré dans la base |
 | `connection refused` | La base est arrêtée : l'administrateur lance `docker compose -p app-banque ps` |
 | `psql` ou `pg_dump` : `server version mismatch` ou `invalid command \restrict` | Client trop ancien : installer PostgreSQL 17 ou plus (outils en ligne de commande) |
-| `relation "sauvegardes" does not exist` | L'application n'a pas encore démarré, ou tu es dans la base `essai` : voir les journaux de `appli` |
+| `relation "sauvegardes" does not exist` | L'application n'a pas encore démarré, ou tu es dans `essai` ou `comptes_dev`, où l'application n'a pas encore tourné : voir les journaux de `appli` |
 | L'application ne prend pas un changement de code | Fichier copié ailleurs que dans `<NAS>\serveur\`, ou `appli` non redémarrée |
 | Plus rien ne répond après une copie | Fichier à moitié copié ou erreur de code : recopier un fichier complet et corrigé, puis `restart appli` |
 | Pas de fichier du jour dans `sauvegardes/` | L'administrateur lit les journaux de `sauvegarde` : cause fréquente, dossier créé par Docker au nom de root (`INSTALLATION.md`, étape 2) |
